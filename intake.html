@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 馳立 愛車初診表（B）版本：B-0.8　115.12.14 17:45
+<!-- 馳立 愛車初診表（B）版本：B-0.9　115.12.14 19:45
   版本歷程（舊的在上、新的在下）：
   B-0.1　115.11.16 22:55　試玩版：四種分流、題目、視覺、放假公告、確認頁
   B-0.2　115.11.17 19:10　接 LINE 登入、送出傳給 B1、重複預約提示、照片縮小
@@ -13,7 +13,8 @@
                           115.12.14 14:40（r104）填入 B1-0.12 的網址（馳立汽車帳號，管理部署作業「進行中」那一筆）
   B-0.8　115.12.14 17:45　r105：得知來源重新排序（Google 自主搜尋改 Google 搜尋）；送出前再確認一次（確認送出／更改內容）；
                           加註「不確定保養內容可帶保養紀錄，現場技師會和您討論」；「直接找小編」打開聊天室並打好「遇到問題」訊息；
-                          感謝頁說明之後怎麼修改；連不上 B1 時在提示後面顯示原因代碼，方便查問題 -->
+                          感謝頁說明之後怎麼修改；連不上 B1 時在提示後面顯示原因代碼，方便查問題
+  B-0.9　115.12.14 19:45　r107：B1 舊部署送資料被擋（401），改用 B1 新部署的網址 -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -118,10 +119,10 @@ function fmtPlate(v){let s=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const ITEMS=['定期保養','亮故障燈','動力電池','剎車系統','冷氣','全車檢測','異音異狀','其他'];
 // ===== 連線設定 =====
 const CONFIG={
- VERSION:'B-0.8',
+ VERSION:'B-0.9',
  LIFF_ID:'2009763276-g9sATDxS',
- // B1 網頁應用程式網址（r104：B1-0.12，馳立汽車帳號）。B1 改版用「管理部署作業 → 編輯 → 新版本」，網址不會變
- B1_URL:'https://script.google.com/macros/s/AKfycby1ImTqI5ruyVJutRcXqAtPwJ3OlfCuGviUolQ32zNe18QGdg7T3vEPo9UsNEvtun9L/exec'};
+ // B1 網頁應用程式網址（r107：B1-0.12 重新部署，馳立汽車帳號）。B1 改版用「管理部署作業 → 編輯 → 新版本」，網址不會變
+ B1_URL:'https://script.google.com/macros/s/AKfycbxTuMEA0H2suKv53CLQmrWxUzSWLlH6Vh-3B71419UAgZKRewBEaf-dNcy-Gr1SSLoJ/exec'};
 // B1 查完 X1 後回傳：LINE 名稱、老客的稱呼與名下車輛（含待確認預約）；不給姓名電話（r74）
 let ME={lineName:'',customer:null,cars:[],isReturning:false,title:'',claim:null};
 let LOOK='pending';  // 背景查 A：pending／done／failed
