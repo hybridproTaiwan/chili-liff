@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 馳立 愛車初診表（B）版本：B-0.7　115.11.30 23:45
+<!-- 馳立 愛車初診表（B）版本：B-0.8　115.12.14 17:45
   版本歷程（舊的在上、新的在下）：
   B-0.1　115.11.16 22:55　試玩版：四種分流、題目、視覺、放假公告、確認頁
   B-0.2　115.11.17 19:10　接 LINE 登入、送出傳給 B1、重複預約提示、照片縮小
@@ -10,7 +10,10 @@
   B-0.7　115.11.30 23:45　配合 B1-0.9（r74）：B1 改在馳立汽車帳號；老客只顯示稱呼與車；「我來過」找不到時用手機＋車牌找；
                           車系照 A 定案（X1 車系分頁）；動力加插電（PHEV）；版本勾選取代驅動；其他品牌手動輸入；
                           感謝頁「按我通知小編已填好」
-                          115.12.14 14:40（r104）填入 B1-0.12 的網址（馳立汽車帳號，管理部署作業「進行中」那一筆） -->
+                          115.12.14 14:40（r104）填入 B1-0.12 的網址（馳立汽車帳號，管理部署作業「進行中」那一筆）
+  B-0.8　115.12.14 17:45　r105：得知來源重新排序（Google 自主搜尋改 Google 搜尋）；送出前再確認一次（確認送出／更改內容）；
+                          加註「不確定保養內容可帶保養紀錄，現場技師會和您討論」；「直接找小編」打開聊天室並打好「遇到問題」訊息；
+                          感謝頁說明之後怎麼修改；連不上 B1 時在提示後面顯示原因代碼，方便查問題 -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -99,7 +102,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
 <script>
 // ===== 選項資料 =====
 const COUNTIES=['台中市','彰化縣','新北市','高雄市','台北市','桃園市','新竹市','新竹縣','台南市','苗栗縣','南投縣','雲林縣','嘉義市','嘉義縣','屏東縣','宜蘭縣','花蓮縣','台東縣','基隆市','澎湖縣','金門縣','連江縣'];
-const SOURCES=['FB 廣告','FB 社團','親友介紹','曾入場客戶介紹','Google 地圖','YouTube','LINE 車友群組','AI 推薦','IG','抖音','車行推薦','Google 自主搜尋','官網','路過看到招牌','其他'];
+const SOURCES=['AI 推薦','YouTube','Google 搜尋','Google 地圖','FB 廣告','FB 社團','IG','抖音','LINE 車友群組','車行推薦','親友介紹','曾入場客戶介紹','路過看到招牌','官網','其他'];
 // 車系（r61、r65 定案；B1 會從 X1「車系」分頁帶來 A 最新的順序，讀不到才用這份）
 let MODELS={
  Toyota:['Camry','Altis','RAV4','Corolla Cross','Prius 3','Prius C','Prius 4','Wish','Prius 2','Prius α','Crown','Alphard','Yaris','Sienna','Vios','Prius 4.5','Sienta','Prius 5','C-HR','Previa','86','Corolla Sport','Innova','Hilux','RAV4 6'],
@@ -115,7 +118,7 @@ function fmtPlate(v){let s=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const ITEMS=['定期保養','亮故障燈','動力電池','剎車系統','冷氣','全車檢測','異音異狀','其他'];
 // ===== 連線設定 =====
 const CONFIG={
- VERSION:'B-0.7',
+ VERSION:'B-0.8',
  LIFF_ID:'2009763276-g9sATDxS',
  // B1 網頁應用程式網址（r104：B1-0.12，馳立汽車帳號）。B1 改版用「管理部署作業 → 編輯 → 新版本」，網址不會變
  B1_URL:'https://script.google.com/macros/s/AKfycby1ImTqI5ruyVJutRcXqAtPwJ3OlfCuGviUolQ32zNe18QGdg7T3vEPo9UsNEvtun9L/exec'};
@@ -158,7 +161,7 @@ function official(){return `<div class="card official"><h2>馳立汽車｜全台
  <div><b>台中市南屯區五權西路三段 120 之 9 號</b></div>
  <div>Toyota &amp; Lexus 油電專修，沒有其他分店</div>
  <div>電話 0986-131-963｜LINE <a href="https://line.me/R/ti/p/@yes1209" style="color:inherit">@yes1209</a></div>
- <a class="talk" href="https://line.me/R/ti/p/@yes1209">💬 直接找小編按我</a>
+ <a class="talk" href="https://line.me/R/oaMessage/%40yes1209/?${encodeURIComponent('小編，我在使用入場預約系統遇到問題')}">💬 直接找小編按我</a>
  <div class="links"><a href="https://www.facebook.com/hybrid1209/">Facebook</a><a href="https://www.instagram.com/hybrid120_9/">Instagram</a><a href="https://www.youtube.com/@taiwanhybrid1209">YouTube</a></div>
  <a class="offbtn" href="https://hybridprotaiwan.github.io/chili-official/">了解馳立官方唯一據點聲明 →</a></div>`}
 function pHome(){
@@ -257,7 +260,9 @@ function pReview(){const d=S.d;const R=(k,v)=>(v&&(!Array.isArray(v)||v.length))
  ${car||d.plate?`<h3>愛車</h3>${R('車牌',d.plate||(d.pickPlate||'').split('｜')[0])}${R('車款',car)}${R('年份',d.year)}${R('目前里程',d.km)}`:''}
  ${hist&&S.branch!=='book'?`<h3>保養歷程</h3>${hist}`:''}
  ${d.wantBook==='要預約'?`<h3>預約</h3>${R('想處理',d.items)}${(d.items||[]).map(it=>R(it+' 說明',d['note_'+it])).join('')}${R('方便的星期',d.days)}${R('方便的時段',d.slots)}${R('指定日期',d.date)}`:''}</div>
- <p class="quote">🔎 每一筆紀錄，都是您愛車健康的一部分。</p></div>`}
+ <p class="sub" style="margin-top:12px">📝 若不確定保養內容，可以帶著保養紀錄來，現場接待技師會和您討論當天的保養項目。</p>
+ <p class="quote">🔎 每一筆紀錄，都是您愛車健康的一部分。</p></div>
+ ${S.ask?`<div class="notice" id="askBox"><b>確定要送出了嗎？</b><br>送出後小編會依這份資料準備。要修改請按「更改內容」。</div>`:''}`}
 
 function pDone(){const book=S.d.wantBook==='要預約';const pl=S.d.plate||(S.d.pickPlate||'').split('｜')[0]||'';
  const msg='您好，我剛填好愛車初診表'+(pl?'（車牌 '+pl+'）':'')+'，麻煩小編確認 🙏';
@@ -265,6 +270,7 @@ function pDone(){const book=S.d.wantBook==='要預約';const pl=S.d.plate||(S.d.
  <p>${book?'小編會盡快在 LINE 上跟您確認入廠時間。':'您的愛車資料已經建立，需要時隨時在 LINE 找我們。'}</p>
  <p class="sub">最後一步：請按下面的按鈕，再按「傳送」，小編就會收到通知。</p>
  <a class="big b1" style="text-align:center;text-decoration:none" href="https://line.me/R/oaMessage/%40yes1209/?${encodeURIComponent(msg)}">按我通知小編已填好</a>
+ <p class="sub" style="margin-top:14px;text-align:left">想修改這份資料：約 10 分鐘後重新打開愛車初診表，選「我想更新資訊」。<br>想改預約時間：選「我要預約」，系統會問您要修改上一筆還是另外再約。</p>
  </div>
  ${official()}
  ${window.liff&&liff.isInClient&&liff.isInClient()?'<button class="big b2" id="closeWin" style="text-align:center">關閉</button>':''}`}
@@ -285,7 +291,7 @@ function render(){
  if(S.i>=S.steps.length){app.innerHTML=pDone();nav.style.display='none';return}
  const st=S.steps[S.i];const f={customer:pCustomer,vehicle:pVehicle,history:pHistory,pick:pPick,confirm:pConfirm,booking:()=>pBooking()+dupBox(),review:()=>pReview()+(S.msg?`<div class="notice"><b>${esc(S.msg)}</b></div>`:'')}[st];
  app.innerHTML=`<div class="progress">第 ${S.i+1} 步／共 ${S.steps.length} 步｜${TITLES[st]}</div><div class="bar"><div style="width:${(S.i+1)/S.steps.length*100}%"></div></div>`+f();
- nav.style.display='block';const nb=$('#btnNext');nb.textContent=st==='review'?(S.sending?'送出中…':'送出'):'下一步';nb.disabled=S.sending;$('#btnBack').disabled=S.sending}
+ nav.style.display='block';const nb=$('#btnNext');nb.textContent=st==='review'?(S.sending?'送出中…':(S.ask?'確認送出':'送出')):'下一步';nb.disabled=S.sending;$('#btnBack').textContent=st==='review'&&S.ask?'更改內容':'上一步';$('#btnBack').disabled=S.sending}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.branch){
@@ -304,16 +310,18 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&e.target.tagName!=='SELECT'){if(k==='phone'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,10)}S.d[k]=e.target.value.trim()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.file){[...t.files].slice(0,5).forEach(f=>shrink(f).then(u=>{S.d.photos=(S.d.photos||[]).concat(u).slice(0,5);$('#thumbs').innerHTML=S.d.photos.map(u=>`<img src="${u}">`).join('')}));return}
  const k=t.dataset.k;if(!k)return;S.d[k]=t.value;if(t.tagName==='SELECT'||t.type==='date'){delete S.err[k];render()}});
-$('#btnNext').onclick=()=>{const st=S.steps[S.i];if(st==='review'){submit();return}if(!check(st)){render();const er=document.querySelector('.err');if(er)er.scrollIntoView({behavior:'smooth',block:'center'});return}
+$('#btnNext').onclick=()=>{const st=S.steps[S.i];if(st==='review'){if(!S.ask){S.ask=true;render();const a=document.getElementById('askBox');if(a)a.scrollIntoView({behavior:'smooth',block:'center'});return}submit();return}if(!check(st)){render();const er=document.querySelector('.err');if(er)er.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(st==='confirm'&&S.d.pickPlate==='別台車（這次帶新的車來）'){const keep={name:S.d.name,phone:S.d.phone,lineName:ME.lineName,county:S.d.county};Object.keys(keep).forEach(k=>{if(!keep[k])delete keep[k]});S.branch='car';S.d=Object.assign({wantBook:'要預約'},keep);buildSteps();S.i=S.steps.indexOf('vehicle');render();scrollTo(0,0);return}
  buildSteps();S.i=S.steps.indexOf(st)+1;render();scrollTo(0,0)};
-$('#btnBack').onclick=()=>{if(S.sending)return;S.err={};S.msg='';if(S.i===0){S.branch=null}else S.i--;render();scrollTo(0,0)};
+$('#btnBack').onclick=()=>{if(S.sending)return;S.err={};S.msg='';S.ask=false;if(S.i===0){S.branch=null}else S.i--;render();scrollTo(0,0)};
 // ===== 照片縮小（長邊 1600px、JPEG），送出比較快 =====
 function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const M=1600,sc=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.8))};img.onerror=()=>res(r.result);img.src=r.result};r.readAsDataURL(file)})}
 
 // ===== 和 B1 接收端連線 =====
 // 用 text/plain 送 JSON，瀏覽器不會先發預檢請求
-async function callB1(payload){const r=await fetch(CONFIG.B1_URL,{method:'POST',body:JSON.stringify(payload)});return r.json()}
+async function callB1(payload){let r;try{r=await fetch(CONFIG.B1_URL,{method:'POST',body:JSON.stringify(payload)})}catch(e){throw new Error('連線失敗')}
+ const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error('回應不是資料 '+r.status+' '+t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,40))}}
+function why(e){return '（代碼：'+String(e&&e.message||e).slice(0,60)+'）'}
 const nos=v=>String(v==null?'':v).replace(/\s+/g,'');
 const BATTERY={'原廠換的':'原廠換','外廠換的':'外廠換'};
 function toBody(){const d=S.d,br=S.branch,other=d.brand==='其他品牌',selfModel=d.model==='其他（自己填）';
@@ -343,7 +351,7 @@ async function submit(){if(S.sending)return;
  try{const r=await callB1(toBody());
   if(r&&r.ok){S.sending=false;S.i=S.steps.length;render();scrollTo(0,0);return}
   S.msg=r&&r.error==='busy'?'現在有點忙，請再按一次「送出」。':'送出沒有成功，請再按一次「送出」；還是不行，請直接在 LINE 告訴我們。'}
- catch(e){S.msg='網路好像不太穩，請再按一次「送出」。'}
+ catch(e){S.msg='網路好像不太穩，請再按一次「送出」。'+why(e)}
  S.sending=false;render();const n=document.querySelector('.notice');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})}
 
 // ===== 打開表單：LINE 登入 → 先讓客人自己選，背景再問 B1 是新客還是老客 =====
@@ -365,7 +373,7 @@ async function doClaim(){if(S.sending)return;const ph=(S.d.claimPhone||'').repla
  try{const r=await callB1({action:'claim',idToken:ID_TOKEN,phone:ph,plate:pl});S.sending=false;
   if(r&&r.found){ME.claim={phone:ph,plate:pl};setMe({lineName:ME.lineName,customer:r.customer});S.who='old';S.d={};render();scrollTo(0,0);return}
   S.msg=r&&r.tooMany?'試太多次了，請一小時後再試，或直接填寫。':'找不到符合的資料，可以再確認一次，或直接填寫。'}
- catch(e){S.sending=false;S.msg='網路好像不太穩，請再試一次。'}
+ catch(e){S.sending=false;S.msg='網路好像不太穩，請再試一次。'+why(e)}
  render()}
 async function lookup(){
  try{const r=await callB1({action:'lookup',idToken:ID_TOKEN});
