@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 馳立 愛車初診表（B）版本：B-0.9　115.12.14 19:45
+<!-- 馳立 愛車初診表（B）版本：B-1.0　115.12.14 20:50
   版本歷程（舊的在上、新的在下）：
   B-0.1　115.11.16 22:55　試玩版：四種分流、題目、視覺、放假公告、確認頁
   B-0.2　115.11.17 19:10　接 LINE 登入、送出傳給 B1、重複預約提示、照片縮小
@@ -14,7 +14,9 @@
   B-0.8　115.12.14 17:45　r105：得知來源重新排序（Google 自主搜尋改 Google 搜尋）；送出前再確認一次（確認送出／更改內容）；
                           加註「不確定保養內容可帶保養紀錄，現場技師會和您討論」；「直接找小編」打開聊天室並打好「遇到問題」訊息；
                           感謝頁說明之後怎麼修改；連不上 B1 時在提示後面顯示原因代碼，方便查問題
-  B-0.9　115.12.14 19:45　r107：B1 舊部署送資料被擋（401），改用 B1 新部署的網址 -->
+  B-0.9　115.12.14 19:45　r107：B1 舊部署送資料被擋（401），改用 B1 新部署的網址
+  B-1.0　115.12.14 20:50　r108 上線版：表單不比對舊客資料（「我來過」也直接填完整資料、不問得知來源，由 A 與接待技師對資料）；
+                          送出中顯示紙飛機動畫「資料送出中…」；確認框與感謝頁文字改成接待技師；修正上一頁的提示殘留到確認頁 -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -85,6 +87,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
 .offbtn{display:block;text-align:center;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #C9D6CC;color:#4E6B58;text-decoration:none;font-size:17px;background:#F5F8F5}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .links a{font-size:15px}
+.sending-ov{position:fixed;inset:0;background:rgba(246,242,234,.94);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.sending-ov .plane{width:110px;height:110px;animation:fly 1.6s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(-60px,30px) rotate(-8deg);opacity:0}20%{opacity:1}70%{opacity:1}100%{transform:translate(80px,-70px) rotate(-14deg);opacity:0}}
+.sending-ov .cap{font-size:22px;font-weight:700;color:#2F4A3C;letter-spacing:2px}
+.sending-ov .cap i{font-style:normal;animation:dot 1.2s infinite}.sending-ov .cap i:nth-child(2){animation-delay:.2s}.sending-ov .cap i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,20%{opacity:0}50%{opacity:1}100%{opacity:0}}
 .notice{background:#FFF6EC;border:2px solid var(--sun);border-radius:14px;padding:12px 14px;font-size:18px;margin-top:10px}
 .notice b{color:#a15f28}
 .backlink{display:block;width:100%;margin-top:12px;padding:14px;border-radius:14px;border:none;background:transparent;color:var(--green);font-size:19px;font-weight:700;font-family:inherit;cursor:pointer}
@@ -119,7 +127,7 @@ function fmtPlate(v){let s=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const ITEMS=['定期保養','亮故障燈','動力電池','剎車系統','冷氣','全車檢測','異音異狀','其他'];
 // ===== 連線設定 =====
 const CONFIG={
- VERSION:'B-0.9',
+ VERSION:'B-1.0',
  LIFF_ID:'2009763276-g9sATDxS',
  // B1 網頁應用程式網址（r107：B1-0.12 重新部署，馳立汽車帳號）。B1 改版用「管理部署作業 → 編輯 → 新版本」，網址不會變
  B1_URL:'https://script.google.com/macros/s/AKfycbxTuMEA0H2suKv53CLQmrWxUzSWLlH6Vh-3B71419UAgZKRewBEaf-dNcy-Gr1SSLoJ/exec'};
@@ -151,7 +159,7 @@ const FLOWS={
  update:['pick','customer?','history?','booking','review'],
  book:['confirm','customer?','booking','review']};
 const TITLES={customer:'客戶資料',vehicle:'愛車資料',history:'保養歷程',booking:'預約',review:'確認送出',pick:'選擇要更新的資料',confirm:'確認資料'};
-function start(b){const self=b==='newold';if(self)b='new';S.branch=b;S.d={};S.err={};S.i=0;S.d.cameBefore=self;
+function start(b){S.msg='';S.ask=false;const self=b==='newold';if(self)b='new';S.branch=b;S.d={};S.err={};S.i=0;S.d.cameBefore=self;
  S.d.lineName=ME.lineName;  // LINE 登入自動取得，不問客人（r16）
  if(b==='book')S.d.wantBook='要預約';
  buildSteps();render()}
@@ -175,7 +183,7 @@ function pHome(){
  <button class="backlink" id="toReady">← 回上一頁</button></div>${official()}`;
  if(S.who==='ready')return `<div class="card"><h2>您好，歡迎來到馳立 👋</h2><p class="sub">請先選一個</p>
  <button class="big b1" data-branch="new">第一次來馳立<small>基本資料、愛車資料、保養歷程</small></button>
- <button class="big b2" id="iamold">我來過馳立<small>預約、帶另一台車來、更新資料</small></button></div>${official()}`;
+ <button class="big b2" id="iamold">我來過馳立<small>再填一次資料，接待技師會幫您接上以前的紀錄</small></button></div>${official()}`;
  if(S.who==='waiting')return `<div class="card" style="text-align:center"><h2>正在找您的資料…</h2><p class="sub">大約幾秒鐘</p><button class="backlink" id="toReady">← 回上一頁</button></div>${official()}`;
  if(S.who==='notfound')return `<div class="card"><h2>歡迎回來 🌿</h2><p class="sub">這是您第一次用「愛車初診表」，系統還沒對上您之前的紀錄。請先填一次資料，小編會幫您接上以前的保養紀錄。</p>
  <button class="big b1" data-branch="newold">開始填寫<small>基本資料、愛車資料、保養歷程</small></button><button class="backlink" id="toReady">← 回上一頁</button></div>${official()}`;
@@ -263,15 +271,15 @@ function pReview(){const d=S.d;const R=(k,v)=>(v&&(!Array.isArray(v)||v.length))
  ${d.wantBook==='要預約'?`<h3>預約</h3>${R('想處理',d.items)}${(d.items||[]).map(it=>R(it+' 說明',d['note_'+it])).join('')}${R('方便的星期',d.days)}${R('方便的時段',d.slots)}${R('指定日期',d.date)}`:''}</div>
  <p class="sub" style="margin-top:12px">📝 若不確定保養內容，可以帶著保養紀錄來，現場接待技師會和您討論當天的保養項目。</p>
  <p class="quote">🔎 每一筆紀錄，都是您愛車健康的一部分。</p></div>
- ${S.ask?`<div class="notice" id="askBox"><b>確定要送出了嗎？</b><br>送出後小編會依這份資料準備。要修改請按「更改內容」。</div>`:''}`}
+ ${S.ask?`<div class="notice" id="askBox"><b>確定要送出了嗎？</b><br>送出後接待技師會依這份資料給您保養建議，所有想修改的地方請按「修改內容」。</div>`:''}`}
 
 function pDone(){const book=S.d.wantBook==='要預約';const pl=S.d.plate||(S.d.pickPlate||'').split('｜')[0]||'';
- const msg='您好，我剛填好愛車初診表'+(pl?'（車牌 '+pl+'）':'')+'，麻煩小編確認 🙏';
+ const msg='您好，我剛填好愛車初診表'+(pl?'（車牌 '+pl+'）':'')+'，麻煩接待技師確認 🙏';
  return `<div class="card" style="text-align:center"><h2>已收到，謝謝您 🌿</h2>
- <p>${book?'小編會盡快在 LINE 上跟您確認入廠時間。':'您的愛車資料已經建立，需要時隨時在 LINE 找我們。'}</p>
- <p class="sub">最後一步：請按下面的按鈕，再按「傳送」，小編就會收到通知。</p>
- <a class="big b1" style="text-align:center;text-decoration:none" href="https://line.me/R/oaMessage/%40yes1209/?${encodeURIComponent(msg)}">按我通知小編已填好</a>
- <p class="sub" style="margin-top:14px;text-align:left">想修改這份資料：約 10 分鐘後重新打開愛車初診表，選「我想更新資訊」。<br>想改預約時間：選「我要預約」，系統會問您要修改上一筆還是另外再約。</p>
+ <p>${book?'接待技師會在 LINE 上與您確認入廠時間。':'您的愛車資料已經建立，接待技師會在 LINE 上與您聯繫。'}</p>
+ <p class="sub">最後一步：請按下面的按鈕，再按「傳送」，接待技師會收到通知。</p>
+ <a class="big b1" style="text-align:center;text-decoration:none" href="https://line.me/R/oaMessage/%40yes1209/?${encodeURIComponent(msg)}">按我通知接待技師已填好</a>
+ <p class="sub" style="margin-top:14px;text-align:left">也可以到官方 LINE 留言：想補上的保養歷程資訊、想更動的預約時間、近期車輛行駛上想改善的地方，都可以留言，接待技師會親自回覆您。</p>
  </div>
  ${official()}
  ${window.liff&&liff.isInClient&&liff.isInClient()?'<button class="big b2" id="closeWin" style="text-align:center">關閉</button>':''}`}
@@ -292,15 +300,14 @@ function render(){
  if(S.i>=S.steps.length){app.innerHTML=pDone();nav.style.display='none';return}
  const st=S.steps[S.i];const f={customer:pCustomer,vehicle:pVehicle,history:pHistory,pick:pPick,confirm:pConfirm,booking:()=>pBooking()+dupBox(),review:()=>pReview()+(S.msg?`<div class="notice"><b>${esc(S.msg)}</b></div>`:'')}[st];
  app.innerHTML=`<div class="progress">第 ${S.i+1} 步／共 ${S.steps.length} 步｜${TITLES[st]}</div><div class="bar"><div style="width:${(S.i+1)/S.steps.length*100}%"></div></div>`+f();
- nav.style.display='block';const nb=$('#btnNext');nb.textContent=st==='review'?(S.sending?'送出中…':(S.ask?'確認送出':'送出')):'下一步';nb.disabled=S.sending;$('#btnBack').textContent=st==='review'&&S.ask?'更改內容':'上一步';$('#btnBack').disabled=S.sending}
+ nav.style.display='block';const nb=$('#btnNext');nb.textContent=st==='review'?(S.sending?'送出中…':(S.ask?'確認送出':'送出')):'下一步';nb.disabled=S.sending;$('#btnBack').textContent=st==='review'&&S.ask?'修改內容':'上一步';$('#btnBack').disabled=S.sending}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.branch){
   // 選「第一次來」但其實找得到資料：直接帶到老客首頁
-  if(t.dataset.branch==='new'&&S.who==='ready'&&LOOK==='done'&&ME.isReturning){S.who='old';render();scrollTo(0,0);return}
   start(t.dataset.branch);return}
  if(t.id==='toReady'){S.who='ready';S.msg='';render();scrollTo(0,0);return}
- if(t.id==='iamold'){S.who=LOOK==='pending'?'waiting':(ME.isReturning?'old':'claim');S.msg='';render();scrollTo(0,0);return}
+ if(t.id==='iamold'){S.msg='';start('newold');scrollTo(0,0);return}  // r108：上線版不比對舊客，直接填完整資料
  if(t.id==='doClaim'){doClaim();return}
  if(t.id==='retry'){location.reload();return}
  if(t.id==='closeWin'){liff.closeWindow();return}
@@ -346,13 +353,15 @@ function tokenExpiring(){try{const t=liff.getDecodedIDToken();return t&&t.exp*10
 function saveDraft(){try{sessionStorage.setItem('chiliDraft',JSON.stringify({branch:S.branch,steps:S.steps,i:S.i,d:S.d}))}catch(e){try{const d=Object.assign({},S.d);delete d.photos;sessionStorage.setItem('chiliDraft',JSON.stringify({branch:S.branch,steps:S.steps,i:S.i,d}))}catch(e2){}}}
 function loadDraft(){try{const x=JSON.parse(sessionStorage.getItem('chiliDraft')||'null');sessionStorage.removeItem('chiliDraft');if(x&&x.branch){S.branch=x.branch;S.steps=x.steps;S.i=x.i;S.d=x.d}}catch(e){}}
 
+function sendingOv(on){let o=document.getElementById('sendOv');if(!on){if(o)o.remove();return}if(o)return;o=document.createElement('div');o.id='sendOv';o.className='sending-ov';
+ o.innerHTML='<svg class="plane" viewBox="0 0 64 64" fill="none"><path d="M6 30 58 8 46 56 32 40 6 30Z" fill="#2F4A3C"/><path d="M58 8 32 40l-2 14 8-10" fill="#5C7D69"/><path d="M58 8 22 36" stroke="#F6F2EA" stroke-width="2"/></svg><div class="cap">資料送出中<i>.</i><i>.</i><i>.</i></div>';document.body.appendChild(o)}
 async function submit(){if(S.sending)return;
  if(tokenExpiring()){saveDraft();location.reload();return}
- S.sending=true;S.msg='';render();
- try{const r=await callB1(toBody());
+ S.sending=true;S.msg='';render();sendingOv(true);
+ try{const r=await callB1(toBody());sendingOv(false);
   if(r&&r.ok){S.sending=false;S.i=S.steps.length;render();scrollTo(0,0);return}
   S.msg=r&&r.error==='busy'?'現在有點忙，請再按一次「送出」。':'送出沒有成功，請再按一次「送出」；還是不行，請直接在 LINE 告訴我們。'}
- catch(e){S.msg='網路好像不太穩，請再按一次「送出」。'+why(e)}
+ catch(e){sendingOv(false);S.msg='網路好像不太穩，請再按一次「送出」。'+why(e)}
  S.sending=false;render();const n=document.querySelector('.notice');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})}
 
 // ===== 打開表單：LINE 登入 → 先讓客人自己選，背景再問 B1 是新客還是老客 =====
