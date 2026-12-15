@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 馳立 愛車初診表（B）版本：B-1.1　115.12.14 21:50
+<!-- 馳立 愛車初診表（B）版本：B-1.6　115.12.15 17:10
   版本歷程（舊的在上、新的在下）：
   B-0.1　115.11.16 22:55　試玩版：四種分流、題目、視覺、放假公告、確認頁
   B-0.2　115.11.17 19:10　接 LINE 登入、送出傳給 B1、重複預約提示、照片縮小
@@ -19,7 +19,14 @@
                           送出中顯示紙飛機動畫「資料送出中…」；確認框與感謝頁文字改成接待技師；修正上一頁的提示殘留到確認頁
   B-1.1　115.12.14 21:50　r109：「我來過」改成快速預約（一頁：車牌、手機、里程、想安排的項目、點日期與時段）；
                           首頁按鈕說明文字；照片可以刪；送出中加說明文字；確認框放大精簡；感謝頁留言文字精簡；
-                          網址加 ?go=book 直接進快速預約（給 LINE 選單「老客戶預約」用） -->
+                          網址加 ?go=book 直接進快速預約（給 LINE 選單「老客戶預約」用）
+  B-1.2　115.12.14 22:40　r110：快速預約改月曆點選（可往後翻兩個月、最多選 3 天；週日、放假公告、滿約日不能選）；
+                          記住上次填的車牌與手機、LINE 已綁的老客直接點自己的車牌；老客確認框改「感謝您的預約」；
+                          首頁「第一次來」兩行說明；感謝頁留言改一句
+  B-1.3　115.12.14 23:10　r111：月曆圖例改成「可預約／已選／公休或已滿」；送出中文字照 Sandy 定的版本輪播；感謝頁分行
+  B-1.4　115.12.14 23:50　r112：月曆公休紅字、滿約打叉、下午休息標「上午」且只能選上午時段；用 LINE 身分帶出上次填的手機與車牌（X3）；感謝頁先放按鈕
+  B-1.5　115.12.15 00:20　r113：快速預約拿掉放假公告卡（和選日期月曆重複），近期公休清單放在月曆下面；其他頁的放假公告改成電子月曆（讀「馳立汽車放假公告」行事曆，列出近期公休與半天；讀不到才用舊圖片）；感謝頁「最後一步」放大加粗
+  B-1.6　115.12.15 17:10　r114：感謝頁照 Sandy 的文字：「最後一步：」紅字粗體，按鈕上方寫「接待技師會收到通知／與您確認入廠時間」，拿掉按鈕下方重複的那段；月曆圖例「上午」改成「標示上午日，表示當日僅營業上午」 -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -97,6 +104,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
 .sending-ov .cap i{font-style:normal;animation:dot 1.2s infinite}.sending-ov .cap i:nth-child(2){animation-delay:.2s}.sending-ov .cap i:nth-child(3){animation-delay:.4s}
 @keyframes dot{0%,20%{opacity:0}50%{opacity:1}100%{opacity:0}}
 .notice.ask{text-align:center;font-size:24px;line-height:1.5;padding:20px 16px}.notice.ask b{display:block;font-size:28px;margin-bottom:6px}
+.laststep{font-size:inherit;font-weight:600;line-height:1.6;color:var(--ink);margin:6px 0 14px}.laststep b{color:#C4372A;font-weight:800}
+.hlist{list-style:none;padding:0;margin:12px 0 0;font-size:18px;line-height:1.7}.hlist b{color:var(--green);margin-right:6px}
+.mcal{border:2px solid var(--line);border-radius:16px;padding:10px;background:#fff}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mhead b{font-size:21px;color:var(--green)}
+.mnav{width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:26px;color:var(--green)}.mnav:disabled{opacity:.3}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.mgrid.wk span{font-size:15px;color:#6b7a70;padding:4px 0}.mgrid.wk .sun{color:#C4572A}
+.cd{position:relative;flex-direction:column;line-height:1;height:50px;border-radius:10px;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;border:none;background:#F3EFE6;color:var(--ink);font-family:inherit;padding:0}
+button.cd.on{background:var(--green);color:#fff}span.cd.past{background:transparent;color:#cfc9bd;font-weight:500}span.cd.rest{background:transparent;color:#C4372A}span.cd.full{background:transparent;color:#b9b2a5}span.cd.full i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px;color:#C4372A;opacity:.75}
+.cd small{font-size:12px;font-weight:700;color:#B8742A;margin-top:2px}button.cd.on small{color:#fff}
+.mleg{font-size:14px;color:#6b7a70;margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 12px}.lrest{color:#C4372A;margin-right:3px}.lfull{color:#C4372A;margin-right:3px}.lpart{color:#B8742A;font-size:12px;margin-right:3px}.lwide{flex-basis:100%}.lg{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:3px}.lg.on{background:var(--green)}.lg.ok{background:#F3EFE6;border:1px solid #d9d2c3}.lg.off{width:auto;height:auto;color:#c9c3b6;text-decoration:line-through;font-weight:700;margin-right:2px}
+.picked{margin-top:10px;font-size:19px;font-weight:700;color:var(--green)}
 .chips.days{grid-template-columns:repeat(3,1fr)}.chip.day small{display:block;font-size:15px;font-weight:500;opacity:.8}.chip.day.any{grid-column:1/-1}
 .thumb{position:relative;display:inline-block}.thumb button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:none;background:#C4572A;color:#fff;font-size:18px;font-weight:700;line-height:30px;padding:0}
 .sending-ov .say{max-width:320px;text-align:center;font-size:18px;line-height:1.7;color:#4B5E52;padding:0 20px;min-height:90px;transition:opacity .5s}
@@ -134,7 +152,7 @@ function fmtPlate(v){let s=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const ITEMS=['定期保養','亮故障燈','動力電池','剎車系統','冷氣','全車檢測','異音異狀','其他'];
 // ===== 連線設定 =====
 const CONFIG={
- VERSION:'B-1.1',
+ VERSION:'B-1.6',
  LIFF_ID:'2009763276-g9sATDxS',
  // B1 網頁應用程式網址（r107：B1-0.12 重新部署，馳立汽車帳號）。B1 改版用「管理部署作業 → 編輯 → 新版本」，網址不會變
  B1_URL:'https://script.google.com/macros/s/AKfycbxTuMEA0H2suKv53CLQmrWxUzSWLlH6Vh-3B71419UAgZKRewBEaf-dNcy-Gr1SSLoJ/exec'};
@@ -156,6 +174,18 @@ function chips(key,opts,multi,cls){const v=S.d[key];return `<div class="chips ${
 function sel(key,opts,ph){return `<select data-k="${key}"><option value="">${ph||'請選擇'}</option>`+opts.map(o=>`<option ${S.d[key]===o?'selected':''}>${esc(o)}</option>`).join('')+'</select>'}
 function txt(key,ph,type){return `<input type="${type||'text'}" data-k="${key}" value="${esc(S.d[key]||'')}" placeholder="${esc(ph||'')}" ${type==='tel'?'inputmode="numeric" maxlength="10"':''} ${key==='plate'?'autocapitalize="characters"':''}>`}
 function Q(label,body,key,opt,hint){return `<div class="q"><div class="lab">${label}${opt?' <span class="opt">（選填）</span>':''}</div>${hint?`<div class="hint">${hint}</div>`:''}${body}${S.err[key]?`<div class="err">${S.err[key]}</div>`:''}</div>`}
+function holidayList(){const t=new Date();t.setHours(0,0,0,0);const lim=new Date(t.getTime()+45*864e5);
+ const li=Object.keys(DAYINFO).filter(v=>{const d=new Date(v+'T00:00');return d>=t&&d<=lim&&DAYINFO[v]!=='full'}).sort().slice(0,6).map(v=>{const d=new Date(v+'T00:00'),st=DAYINFO[v];
+  const what=st==='off'?'公休':(['下午 1–3','下午 3–5','下午 5–7'].every(x=>st.includes(x))?'只營業上午':'部分時段休息');
+  return `<li><b>${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()].slice(1)}）</b>${what}${DAYNOTES[v]?`｜${esc(DAYNOTES[v])}`:''}</li>`}).join('');
+ return li?`<ul class="hlist">${li}</ul>`:''}
+// r113：放假公告改讀「馳立汽車放假公告」行事曆；讀不到才用舊圖片
+function holidayBox(){const t=new Date();t.setHours(0,0,0,0);const lim=new Date(t.getTime()+45*864e5);
+ const list=Object.keys(DAYINFO).filter(v=>{const d=new Date(v+'T00:00');return d>=t&&d<=lim&&DAYINFO[v]!=='full'}).sort().slice(0,6).map(v=>{const d=new Date(v+'T00:00'),st=DAYINFO[v];
+  const what=st==='off'?'公休':(['下午 1–3','下午 3–5','下午 5–7'].every(x=>st.includes(x))?'只營業上午':'部分時段休息');
+  return `<li><b>${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()].slice(1)}）</b>${what}${DAYNOTES[v]?`｜${esc(DAYNOTES[v])}`:''}</li>`}).join('');
+ if(LOOK!=='done')return holidayImgs();
+ return monthCal(true)+`<ul class="hlist">${list||'<li>近期沒有額外公休，週日固定公休</li>'}</ul>`}
 function holidayImgs(){const now=new Date(),y=now.getFullYear(),m=now.getMonth()+1;const f=[y+'-'+pad(m)+'.png'];if(now.getDate()>=15){const nm=m===12?1:m+1,ny=m===12?y+1:y;f.push(ny+'-'+pad(nm)+'.png')}
  return f.map(x=>`<img src="${x}" alt="${x}" onerror="this.outerHTML='<p class=sub>（${x}：上傳到 GitHub 後才看得到）</p>'">`).join('')}
 
@@ -167,8 +197,8 @@ const FLOWS={
  book:['confirm','customer?','booking','review'],
  quick:['qbook','review']};
 const TITLES={qbook:'預約入廠',customer:'客戶資料',vehicle:'愛車資料',history:'保養歷程',booking:'預約',review:'確認送出',pick:'選擇要更新的資料',confirm:'確認資料'};
-function start(b){S.msg='';S.ask=false;const self=b==='newold';if(self)b='new';S.branch=b;S.d={};S.err={};S.i=0;S.d.cameBefore=self;
- S.d.lineName=ME.lineName;  // LINE 登入自動取得，不問客人（r16）
+function start(b){S.msg='';S.ask=false;CAL_OFF=0;const self=b==='newold';if(self)b='new';S.branch=b;S.d={};S.err={};S.i=0;S.d.cameBefore=self;
+ S.d.lineName=ME.lineName;if(b==='quick'){recallQuick();if(!S.d.phone&&ME.phone)S.d.phone=ME.phone;if(!S.d.plate&&(ME.cars||[]).length===1)S.d.plate=ME.cars[0].plate}  // LINE 登入自動取得，不問客人（r16）
  if(b==='book')S.d.wantBook='要預約';
  buildSteps();render()}
 function buildSteps(){S.steps=FLOWS[S.branch].filter(s=>{if(s==='customer?')return (S.branch==='update'&&(S.d.upd||[]).some(x=>x.startsWith('聯絡資料')))||(S.branch==='book'&&S.d.changed==='有，我要修改');if(s==='history?')return (S.d.upd||[]).includes('這台車的保養歷程');return true}).map(s=>s.replace('?',''))}
@@ -190,7 +220,7 @@ function pHome(){
  <button class="big b2" data-branch="newold" style="text-align:center">找不到也沒關係，直接填寫</button>
  <button class="backlink" id="toReady">← 回上一頁</button></div>${official()}`;
  if(S.who==='ready')return `<div class="card"><h2>您好，歡迎來到馳立 👋</h2><p class="sub">請先選一個</p>
- <button class="big b1" data-branch="new">第一次來馳立<small>填寫基本資料與愛車歷程，讓接待技師快速掌握您的車況</small></button>
+ <button class="big b1" data-branch="new">第一次來馳立<small>填寫基本資料與愛車歷程<br>讓接待技師更快了解您的愛車</small></button>
  <button class="big b2" id="iamold">我來過馳立<small>我要預約入廠</small></button></div>${official()}`;
  if(S.who==='waiting')return `<div class="card" style="text-align:center"><h2>正在找您的資料…</h2><p class="sub">大約幾秒鐘</p><button class="backlink" id="toReady">← 回上一頁</button></div>${official()}`;
  if(S.who==='notfound')return `<div class="card"><h2>歡迎回來 🌿</h2><p class="sub">這是您第一次用「愛車初診表」，系統還沒對上您之前的紀錄。請先填一次資料，小編會幫您接上以前的保養紀錄。</p>
@@ -251,7 +281,7 @@ function pConfirm(){return `<div class="card"><h2>${esc(ME.title||'您好')}，�
  ${Q('姓名、手機、縣市有變動嗎',chips('changed',['沒有','有，我要修改']),'changed')}
  ${Q('這次要預約哪台車',chips('pickPlate',ME.cars.map(x=>x.plate+(x.model?'｜'+x.model:'')).concat(['別台車（這次帶新的車來）']),false,'one'),'pickPlate')}${S.d.pickPlate==='別台車（這次帶新的車來）'?'<p class="sub" style="margin-top:10px">按「下一步」後，請先填新車的資料，再選預約時間。</p>':''}</div>`}
 
-function pBooking(){const ask=S.branch!=='book';const yes=S.d.wantBook==='要預約';const today=new Date().toISOString().slice(0,10);return `<div class="card hol"><h2>放假公告</h2><p class="sub">來店前請先看一下公休日</p>${holidayImgs()}</div>
+function pBooking(){const ask=S.branch!=='book';const yes=S.d.wantBook==='要預約';const today=new Date().toISOString().slice(0,10);return `<div class="card hol"><h2>放假公告</h2><p class="sub">來店前請先看一下公休日</p>${holidayBox()}</div>
  <div class="card"><h2>預約</h2>
  ${ask?Q('要順便預約入廠嗎',chips('wantBook',['要預約','先不用']),'wantBook'):''}
  ${yes?Q('想處理的項目',chips('items',ITEMS,true)+itemNotes(),'items',false,'可以選很多個；選了之後下面可以多說明'):''}
@@ -265,18 +295,39 @@ const QITEMS=['依技師推薦安排保養項目','近期行駛有異常，想�
 const QSLOTS=['上午 10–12','下午 1–3','下午 3–5','下午 5–7'];
 const WD=['週日','週一','週二','週三','週四','週五','週六'];
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function dateGrid(){const out=[];const t=new Date();for(let i=0;out.length<18&&i<40;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(d.getDay()===0)continue;const v=iso(d);
-  out.push(`<button class="chip day ${S.d.date===v?'on':''}" data-k="date" data-v="${v}" data-m="0">${d.getMonth()+1}/${d.getDate()}<small>${i===0?'今天':WD[d.getDay()]}</small></button>`)}
- return `<div class="chips days">${out.join('')}<button class="chip day any ${S.d.date==='請技師幫我安排'?'on':''}" data-k="date" data-v="請技師幫我安排" data-m="0">都可以<small>請技師幫我安排</small></button></div>`}
-function pQuick(){const d=S.d;return `<div class="card hol"><h2>放假公告</h2><p class="sub">來店前請先看一下公休日</p>${holidayImgs()}</div>
+let CLOSED=[];  // r110：B1 回傳的不能選的日期（放假公告、滿約）
+let DAYINFO={},DAYNOTES={},HOL_OFF=0;  // r112：{日期:'off'|'full'|[被擋的時段]}
+let CAL_OFF=0;  // 月曆往後翻幾個月（0～2）
+function monthCal(view){const off=view?HOL_OFF:CAL_OFF,nav=view?'holnav':'calnav';const sel=view?[]:(S.d.dates||[]);const t=new Date();t.setHours(0,0,0,0);const base=new Date(t.getFullYear(),t.getMonth()+off,1);
+ const y=base.getFullYear(),m=base.getMonth(),first=base.getDay(),n=new Date(y,m+1,0).getDate();let cells='';
+ for(let i=0;i<first;i++)cells+='<span></span>';
+ for(let dd=1;dd<=n;dd++){const d=new Date(y,m,dd),v=iso(d);const on=sel.includes(v);
+  const st=DAYINFO[v]||(CLOSED.includes(v)?'off':'');const past=d<t,sun=d.getDay()===0;
+  if(past)cells+=`<span class="cd past">${dd}</span>`;
+  else if(sun||st==='off')cells+=`<span class="cd rest">${dd}</span>`;
+  else if(st==='full')cells+=`<span class="cd full">${dd}<i>✕</i></span>`;
+  else{const part=Array.isArray(st);const amOnly=part&&['下午 1–3','下午 3–5','下午 5–7'].every(x=>st.includes(x));
+   const lab=part?`<small>${amOnly?'上午':'部分'}</small>`:'';cells+=view?`<span class="cd ${part?'part':''}">${dd}${lab}</span>`:`<button class="cd ${on?'on':''} ${part?'part':''}" data-pickdate="${v}">${dd}${lab}</button>`}}
+ return `<div class="mcal"><div class="mhead"><button class="mnav" data-${nav}="-1" ${off<=0?'disabled':''}>‹</button><b>${y} 年 ${m+1} 月</b><button class="mnav" data-${nav}="1" ${off>=2?'disabled':''}>›</button></div>
+ <div class="mgrid wk">${['日','一','二','三','四','五','六'].map((w,i)=>`<span class="${i===0?'sun':''}">${w}</span>`).join('')}</div><div class="mgrid">${cells}</div>
+ <div class="mleg"><span><span class="lg ok"></span>${view?'營業':'可預約'}</span>${view?'':'<span><span class="lg on"></span>已選</span>'}<span><b class="lrest">紅字</b>公休</span><span><b class="lfull">✕</b>已滿</span><span class="lwide"><b class="lpart">上午</b>標示上午日，表示當日僅營業上午</span></div></div>
+ ${view?'':`${sel.length?`<div class="picked">已選：${sel.map(v=>{const d=new Date(v+'T00:00');return `${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()].slice(1)}）`}).join('、')}</div>`:''}
+ <button class="chip day any ${S.d.anyDate?'on':''}" data-anydate="1" style="width:100%;margin-top:10px">都可以<small>請技師幫我安排</small></button>`}`}
+function blockedOn(v){const st=DAYINFO[v];return Array.isArray(st)?st:[]}
+function slotChips(){const ds=S.d.dates||[];const sel=S.d.slots||[];return '<div class="chips">'+QSLOTS.map(o=>{const dis=ds.length&&ds.every(v=>blockedOn(v).includes(o));const on=sel.includes(o)&&!dis;
+ return `<button class="chip ${on?'on':''}" ${dis?'disabled style="opacity:.35"':''} data-k="slots" data-v="${esc(o)}" data-m="1">${esc(o)}</button>`}).join('')+'</div>'}
+function slotHint(){const n=(S.d.dates||[]).filter(v=>blockedOn(v).length).map(v=>{const d=new Date(v+'T00:00');return (d.getMonth()+1)+'/'+d.getDate()});return n.length?'可以選很多個；'+n.join('、')+' 只有部分時段':'可以選很多個'}
+function rememberQuick(){try{localStorage.setItem('chiliQuick',JSON.stringify({plate:S.d.plate,phone:S.d.phone}))}catch(e){}}
+function recallQuick(){try{const x=JSON.parse(localStorage.getItem('chiliQuick')||'null');if(x){if(!S.d.plate)S.d.plate=x.plate||'';if(!S.d.phone)S.d.phone=x.phone||''}}catch(e){}}
+function pQuick(){const d=S.d;const cars=(ME.cars||[]).map(c=>c.plate).filter(Boolean);return `
  <div class="card"><h2>預約入廠</h2><p class="sub">填好送出，接待技師會在 LINE 跟您確認時間。</p>
- ${Q('車牌',txt('plate','例：ABC-1234'),'plate',false,'分隔線可以不打')}
+ ${Q('車牌',(cars.length?chips('plate',cars,false,'one')+'<div class="hint" style="margin-top:8px">換了別台車？直接在下面輸入</div>':'')+txt('plate','例：ABC-1234'),'plate',false,'分隔線可以不打')}
  ${Q('手機',txt('phone','09xxxxxxxx','tel'),'phone',false,'接待技師聯絡您用')}
  ${Q('目前里程',txt('km','例：23 萬'),'km')}
  ${Q('想安排的項目',chips('qitem',QITEMS,false,'one'),'qitem')}
  ${d.qitem===QITEMS[1]?Q('哪裡怪怪的',`<textarea rows="3" data-k="qnote" placeholder="例：起步會抖、冷氣不冷、儀表亮燈">${esc(d.qnote||'')}</textarea>`,'qnote'):''}
- ${Q('想預約的日期',dateGrid(),'date',false,'點一天；週日公休')}
- ${d.date&&d.date!=='請技師幫我安排'?Q('方便的時段',chips('slots',QSLOTS,true),'slots',false,'可以選很多個'):''}
+ ${Q('想預約的日期',monthCal()+holidayList(),'date',false,'可以選 1～3 天；紅字公休、✕ 已滿')}
+ ${(d.dates||[]).length?Q('方便的時段',slotChips(),'slots',false,slotHint()):''}
  </div>`}
 // 同一台車已有待確認預約（r22）：讓客人自己選要修改還是另外再約
 function pendingOf(){const c=(ME.cars||[]).find(x=>x.plate===S.d.plate);return c&&c.pendingBooking}
@@ -301,23 +352,22 @@ function pReview(){const d=S.d;if(S.branch==='quick')return pQuickReview();const
  ${S.ask?askBox():''}`}
 
 function pQuickReview(){const d=S.d;const R=(k,v)=>v?`<div><b>${k}</b>：${esc(v)}</div>`:'';
- return `<div class="card"><h2>確認一下</h2><p class="sub">沒問題就按「送出」。</p><div class="sum">${R('車牌',d.plate)}${R('手機',d.phone)}${R('目前里程',d.km)}${R('想安排',d.qitem)}${R('狀況',d.qnote)}${R('日期',d.date)}${R('時段',(d.slots||[]).join('、'))}</div></div>
- ${S.ask?askBox():''}`}
+ return `<div class="card"><h2>確認一下</h2><p class="sub">沒問題就按「送出」。</p><div class="sum">${R('車牌',d.plate)}${R('手機',d.phone)}${R('目前里程',d.km)}${R('想安排',d.qitem)}${R('狀況',d.qnote)}${R('日期',(d.dates||[]).length?(d.dates||[]).slice().sort().join('、'):(d.anyDate?'都可以，請技師安排':''))}${R('時段',(d.slots||[]).join('、'))}</div></div>
+ ${S.ask?`<div class="notice ask" id="askBox"><b>確定送出？</b><div>感謝您的預約<br>接待技師會與您聯繫安排入廠時間</div></div>`:''}`}
 function askBox(){return `<div class="notice ask" id="askBox"><b>確定送出？</b><div>接待技師會依這份資料<br>給您保養建議</div></div>`}
 function pDone(){const book=S.branch==='quick'||S.d.wantBook==='要預約';const pl=S.d.plate||(S.d.pickPlate||'').split('｜')[0]||'';
  const msg='您好，我剛填好愛車初診表'+(pl?'（車牌 '+pl+'）':'')+'，麻煩接待技師確認 🙏';
  return `<div class="card" style="text-align:center"><h2>已收到，謝謝您 🌿</h2>
- <p>${book?'接待技師會在 LINE 上與您確認入廠時間。':'您的愛車資料已經建立，接待技師會在 LINE 上與您聯繫。'}</p>
- <p class="sub">最後一步：請按下面的按鈕，再按「傳送」，接待技師會收到通知。</p>
+ <p class="laststep"><b>最後一步：</b><br>請按下面的按鈕，再按「傳送」，<br>接待技師會收到通知<br>${book?'與您確認入廠時間':'與您聯繫'}</p>
  <a class="big b1" style="text-align:center;text-decoration:none" href="https://line.me/R/oaMessage/%40yes1209/?${encodeURIComponent(msg)}">按我通知接待技師已填好</a>
- <p class="sub" style="margin-top:14px;text-align:left">想補充保養紀錄、改預約時間，或最近開車覺得哪裡怪怪的，歡迎到官方 LINE 留言，接待技師會親自回覆您。</p>
+ <p class="sub" style="margin-top:14px">有任何想補充或想調整的，歡迎到官方 LINE 告訴我們 🌿</p>
  </div>
  ${official()}
  ${window.liff&&liff.isInClient&&liff.isInClient()?'<button class="big b2" id="closeWin" style="text-align:center">關閉</button>':''}`}
 
 // ===== 驗證 =====
 function check(step){const d=S.d,e={};
- if(step==='qbook'){if(!d.plate)e.plate='請填車牌';else d.plate=fmtPlate(d.plate);if(!/^09\d{8}$/.test((d.phone||'').replace(/\D/g,'')))e.phone='手機要 09 開頭，共 10 碼';if(!d.km)e.km='請填目前里程（大約就好）';if(!d.qitem)e.qitem='請選一個';if(d.qitem===QITEMS[1]&&!d.qnote)e.qnote='請簡單寫一下狀況';if(!d.date)e.date='請點一天，或選「都可以」';if(d.date&&d.date!=='請技師幫我安排'&&!(d.slots||[]).length)e.slots='請選方便的時段'}
+ if(step==='qbook'){if(!d.plate)e.plate='請填車牌';else d.plate=fmtPlate(d.plate);if(!/^09\d{8}$/.test((d.phone||'').replace(/\D/g,'')))e.phone='手機要 09 開頭，共 10 碼';if(!d.km)e.km='請填目前里程（大約就好）';if(!d.qitem)e.qitem='請選一個';if(d.qitem===QITEMS[1]&&!d.qnote)e.qnote='請簡單寫一下狀況';if(!(d.dates||[]).length&&!d.anyDate)e.date='請點日期，或選「都可以」';if((d.dates||[]).length&&!(d.slots||[]).length)e.slots='請選方便的時段'}
  if(step==='customer'){if(!d.name)e.name='請填寫姓名';if(!/^09\d{8}$/.test(d.phone||''))e.phone='手機號碼要完整填寫：09 開頭，共 10 碼';if(!d.county)e.county='請選擇縣市'}
  if(step==='vehicle'){if(!d.plate)e.plate='請填寫車牌';else{d.plate=fmtPlate(d.plate);if(!PLATE_RE.some(r=>r.test(d.plate))&&d.plateOdd!=='我的車牌是其他格式')e.plate='車牌格式看起來不太對，請再確認一下（例：ABC-1234、AB-1234、A1-2345、1234-AB、計程車 TAA-123）'}if(!d.brand)e.brand='請選擇品牌';if(d.brand==='其他品牌'&&!d.brandOther)e.brandOther='請寫下品牌與車款';if(d.brand&&d.brand!=='其他品牌'&&!d.model)e.model='請選擇車款';if(d.model==='其他（自己填）'&&!d.modelOther)e.modelOther='請寫下車款';if(d.brand&&!d.power)e.power='請選擇動力';if(!d.year)e.year='請選擇年份';if(!d.km)e.km='請選擇目前里程';if(!d.hand)e.hand='請選一手或二手'}
  if(step==='pick'){if(!d.pickPlate)e.pickPlate='請選擇車牌';else if(!(d.upd||[]).length)e.upd='請至少選一項'}
@@ -341,6 +391,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='toReady'){S.who='ready';S.msg='';render();scrollTo(0,0);return}
  if(t.id==='iamold'){S.msg='';start('quick');scrollTo(0,0);return}  // r109：我來過＝快速預約，不比對舊客
  if(t.id==='doClaim'){doClaim();return}
+ if(t.dataset.pickdate){const v=t.dataset.pickdate,a=S.d.dates||[];if(a.includes(v))S.d.dates=a.filter(x=>x!==v);else if(a.length<3)S.d.dates=a.concat(v);else{S.err.date='最多選 3 天';render();return}S.d.anyDate=false;delete S.err.date;render();return}
+ if(t.dataset.anydate){S.d.anyDate=!S.d.anyDate;if(S.d.anyDate){S.d.dates=[];S.d.slots=[]}delete S.err.date;render();return}
+ if(t.dataset.holnav){HOL_OFF=Math.max(0,Math.min(2,HOL_OFF+ +t.dataset.holnav));render();return}
+ if(t.dataset.calnav){CAL_OFF=Math.max(0,Math.min(2,CAL_OFF+ +t.dataset.calnav));render();return}
  if(t.dataset.delphoto!=null){S.d.photos.splice(+t.dataset.delphoto,1);$('#thumbs').innerHTML=thumbsHtml();return}
  if(t.id==='retry'){location.reload();return}
  if(t.id==='closeWin'){liff.closeWindow();return}
@@ -365,11 +419,12 @@ async function callB1(payload){let r;try{r=await fetch(CONFIG.B1_URL,{method:'PO
 function why(e){return '（代碼：'+String(e&&e.message||e).slice(0,60)+'）'}
 const nos=v=>String(v==null?'':v).replace(/\s+/g,'');
 const BATTERY={'原廠換的':'原廠換','外廠換的':'外廠換'};
-function quickBody(){const d=S.d;const it=d.qitem===QITEMS[1]?'異音異狀':'定期保養';const day=d.date&&d.date!=='請技師幫我安排'?WD[new Date(d.date+'T00:00').getDay()]:'';
- return {action:'submit',idToken:ID_TOKEN,nonce:NONCE,branch:'new',formVersion:CONFIG.VERSION,selfReturning:true,quick:true,title:'',
+function quickBody(){const d=S.d;const it=d.qitem===QITEMS[1]?'異音異狀':'定期保養';const ds=(d.dates||[]).slice().sort();
+ const days=[...new Set(ds.map(v=>WD[new Date(v+'T00:00').getDay()]))];
+ return {action:'submit',idToken:ID_TOKEN,nonce:NONCE,branch:'new',formVersion:CONFIG.VERSION,selfReturning:true,quick:true,title:ME.title||'',
   customer:{name:ME.lineName||'',phone:d.phone,county:'',sources:[]},
   vehicle:{plate:d.plate,km:nos(d.km),versions:[]},
-  booking:{want:true,items:[it],notes:{[it]:d.qitem+(d.qnote?'：'+d.qnote:'')},days:day?[day]:[],slots:(d.slots||[]).map(nos),date:d.date==='請技師幫我安排'?'':d.date},photos:[]}}
+  booking:{want:true,items:[it],notes:{[it]:d.qitem+(d.qnote?'：'+d.qnote:'')},days,slots:(d.slots||[]).filter(o=>!ds.length||!ds.every(v=>blockedOn(v).includes(o))).map(nos),date:ds.join('、'),dates:ds},photos:[]}}
 function toBody(){if(S.branch==='quick')return quickBody();const d=S.d,br=S.branch,other=d.brand==='其他品牌',selfModel=d.model==='其他（自己填）';
  const pend=pendingOf();
  const withHistory=br==='new'||br==='car'||(br==='update'&&(d.upd||[]).includes('這台車的保養歷程'));
@@ -393,13 +448,14 @@ function loadDraft(){try{const x=JSON.parse(sessionStorage.getItem('chiliDraft')
 
 function sendingOv(on){let o=document.getElementById('sendOv');if(!on){if(o){clearInterval(o._t);o.remove()}return}if(o)return;o=document.createElement('div');o.id='sendOv';o.className='sending-ov';
  o.innerHTML='<svg class="plane" viewBox="0 0 64 64" fill="none"><path d="M6 30 58 8 46 56 32 40 6 30Z" fill="#2F4A3C"/><path d="M58 8 32 40l-2 14 8-10" fill="#5C7D69"/><path d="M58 8 22 36" stroke="#F6F2EA" stroke-width="2"/></svg><div class="cap">資料送出中<i>.</i><i>.</i><i>.</i></div><div class="say" id="say"></div>';document.body.appendChild(o);
- const lines=((S.d.photos||[]).length?['有上傳照片，需要多一點時間，請稍候 🙏']:[]).concat(['很少車廠會請您填這麼詳細吧？','因為我們想接上愛車過去的保養紀錄，補上被漏掉的項目，','提前排好下一次該做的保養。','馳立不只懂您的車，更懂您的心 🌿']);
+ const V2=['照片上傳中，請稍候 🙏','好的保養，從了解過去開始','接上過去的紀錄，補上漏掉的項目','提前排好下一次該做的保養','馳立懂您的車，也懂您的心 🌿'],V3=['資料整理中，請稍候 🙏','謝謝您花時間填得這麼仔細','這些紀錄能讓技師更準確地判斷車況','少走冤枉路，也少花冤枉錢','馳立不只懂車，更懂車主的心 🌿'],V4=['資料整理中，請稍候 🙏','好的保養，從了解過去開始','接上過去的紀錄，補上漏掉的項目','提前排好下一次該做的保養','馳立懂您的車，也懂您的心 🌿'];
+ const lines=(S.d.photos||[]).length?V2:(Math.random()<.5?V3:V4);  // r111：有照片用版本二，沒照片三、四輪流
  let n=0;const say=()=>{const el=document.getElementById('say');if(!el)return;el.style.opacity=0;setTimeout(()=>{el.textContent=lines[n%lines.length];el.style.opacity=1;n++},250)};say();o._t=setInterval(say,2800)}
 async function submit(){if(S.sending)return;
  if(tokenExpiring()){saveDraft();location.reload();return}
  S.sending=true;S.msg='';render();sendingOv(true);
  try{const r=await callB1(toBody());sendingOv(false);
-  if(r&&r.ok){S.sending=false;S.i=S.steps.length;render();scrollTo(0,0);return}
+  if(r&&r.ok){if(S.branch==='quick')rememberQuick();S.sending=false;S.i=S.steps.length;render();scrollTo(0,0);return}
   S.msg=r&&r.error==='busy'?'現在有點忙，請再按一次「送出」。':'送出沒有成功，請再按一次「送出」；還是不行，請直接在 LINE 告訴我們。'}
  catch(e){sendingOv(false);S.msg='網路好像不太穩，請再按一次「送出」。'+why(e)}
  S.sending=false;render();const n=document.querySelector('.notice');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -431,7 +487,7 @@ async function lookup(){
  try{const r=await callB1({action:'lookup',idToken:ID_TOKEN});
   if(!r||!r.ok)throw new Error(r&&r.error||'lookup_failed');
   setMe(r);LOOK='done';
-  if(r.models&&(r.models.Toyota||[]).length)MODELS=r.models;
+  if(r.models&&(r.models.Toyota||[]).length)MODELS=r.models;if(Array.isArray(r.closed))CLOSED=r.closed;if(r.dayInfo)DAYINFO=r.dayInfo;if(r.dayNotes)DAYNOTES=r.dayNotes;if(r.phone)ME.phone=r.phone;if(S.branch==='quick'){if(!S.d.phone&&ME.phone)S.d.phone=ME.phone;if(!S.d.plate&&(ME.cars||[]).length===1)S.d.plate=ME.cars[0].plate;render()}
   callB1({action:'opened',idToken:ID_TOKEN,isReturning:ME.isReturning,formVersion:CONFIG.VERSION,title:ME.title,plate:ME.cars.map(x=>x.plate).join('、')}).catch(()=>{});
  }catch(e){console.error(e);LOOK='failed';try{const p=liff.getDecodedIDToken();ME.lineName=p&&p.name||''}catch(e2){}}
  // 客人已經按了「我來過」在等：查完就帶過去
